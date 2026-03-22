@@ -23,15 +23,15 @@ export interface EditorState {
 
 const createEmptySegment = (): Segment => ({
   id: uuidv4(),
-  character: 'Narrator',
-  model: 'Base',
-  voiceoverText: 'Enter your voiceover text here...',
-  caption: 'CAPTION TEXT',
+  character: '',
+  model: '',
+  voiceoverText: '',
+  caption: '',
   innieLine: '',
   mediaUrl: '',
-  mediaType: 'image' as SegmentMediaType,
-  duration: 3,
-  voiceChoice: 'defaultAI' as SegmentVoiceChoice,
+  mediaType: 'video' as SegmentMediaType,
+  duration: 5,
+  voiceChoice: 'none' as SegmentVoiceChoice,
 });
 
 export const useEditorStore = create<EditorState>()(
@@ -41,7 +41,7 @@ export const useEditorStore = create<EditorState>()(
       name: 'Untitled Meme Video',
       introText: '',
       outroText: '',
-      segments: [createEmptySegment()],
+      segments: [createEmptySegment(), createEmptySegment(), createEmptySegment()],
       voiceProfileId: null,
 
       setProjectState: (updates) => set((state) => ({ ...state, ...updates })),
@@ -80,7 +80,7 @@ export const useEditorStore = create<EditorState>()(
         name: 'Untitled Meme Video',
         introText: '',
         outroText: '',
-        segments: [createEmptySegment()],
+        segments: [createEmptySegment(), createEmptySegment(), createEmptySegment()],
         voiceProfileId: null,
       }),
 

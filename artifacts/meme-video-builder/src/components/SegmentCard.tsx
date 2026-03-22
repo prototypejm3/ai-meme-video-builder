@@ -1,5 +1,5 @@
 import { useState, useRef } from "react";
-import { GripVertical, Trash2, Image as ImageIcon, Volume2, ArrowUp, ArrowDown } from "lucide-react";
+import { Trash2, Video, Volume2, ArrowUp, ArrowDown, Film } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -15,10 +15,21 @@ export function SegmentCard({ segment, index, total }: { segment: Segment, index
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (file) {
-      const url = URL.createObjectURL(file);
-      const type = file.type.startsWith('video/') ? 'video' : 'image';
-      updateSegment(segment.id, { mediaUrl: url, mediaType: type as SegmentMediaType });
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    const isVideo = file.type.startsWith('video/');
+    const type: SegmentMediaType = isVideo ? 'video' : 'image';
+    updateSegment(segment.id, { mediaUrl: url, mediaType: type });
+
+    if (isVideo) {
+      // Auto-detect video duration and set it on the segment
+      const tempVideo = document.createElement('video');
+      tempVideo.preload = 'metadata';
+      tempVideo.src = url;
+      tempVideo.onloadedmetadata = () => {
+        const detectedDuration = Math.min(Math.round(tempVideo.duration * 10) / 10, 30);
+        updateSegment(segment.id, { duration: detectedDuration });
+      };
     }
   };
 
@@ -58,29 +69,42 @@ export function SegmentCard({ segment, index, total }: { segment: Segment, index
       <div className="grid grid-cols-12 gap-6">
         {/* Left Col: Media */}
         <div className="col-span-12 md:col-span-4 space-y-3 pr-6 border-r border-white/5">
-          <Label className="text-xs uppercase tracking-wider text-muted-foreground">Meme Background</Label>
+          <Label className="text-xs uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+            <Film className="w-3 h-3" /> Video Clip
+          </Label>
           <div 
             className="aspect-[9/16] rounded-xl border-2 border-dashed border-white/10 hover:border-primary/50 transition-colors flex flex-col items-center justify-center relative overflow-hidden bg-black/40 cursor-pointer"
             onClick={() => fileInputRef.current?.click()}
           >
             {segment.mediaUrl ? (
               segment.mediaType === 'video' ? (
-                <video src={segment.mediaUrl} className="w-full h-full object-cover" muted loop autoPlay playsInline />
+                <>
+                  <video src={segment.mediaUrl} className="w-full h-full object-cover" muted loop autoPlay playsInline />
+                  {/* Video badge */}
+                  <div className="absolute top-2 left-2 bg-primary/90 text-white text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 shadow-lg">
+                    <Video className="w-2.5 h-2.5" /> VIDEO
+                  </div>
+                </>
               ) : (
-                <img src={segment.mediaUrl} className="w-full h-full object-cover" alt="Segment background" />
+                <img src={segment.mediaUrl} className="w-full h-full object-cover" alt="Meme background" />
               )
             ) : (
-              <div className="text-center p-4">
-                <ImageIcon className="w-8 h-8 mx-auto mb-2 text-white/20" />
-                <p className="text-xs text-muted-foreground">Click to upload<br/>Image or Video</p>
+              <div className="text-center p-4 space-y-3">
+                <div className="w-14 h-14 rounded-full bg-primary/10 border border-primary/30 flex items-center justify-center mx-auto">
+                  <Video className="w-7 h-7 text-primary/60" />
+                </div>
+                <div>
+                  <p className="text-sm font-bold text-white/60">Drop video clip here</p>
+                  <p className="text-xs text-muted-foreground mt-1">MP4, WebM · or click to browse</p>
+                </div>
               </div>
             )}
-            <input type="file" ref={fileInputRef} className="hidden" accept="image/*,video/mp4,video/webm" onChange={handleFileChange} />
+            <input type="file" ref={fileInputRef} className="hidden" accept="image/*,video/mp4,video/webm,video/mov,video/quicktime" onChange={handleFileChange} />
             
             {/* Overlay edit button */}
             {segment.mediaUrl && (
               <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
-                <Button variant="secondary" size="sm" className="pointer-events-none">Change Media</Button>
+                <Button variant="secondary" size="sm" className="pointer-events-none">Change Clip</Button>
               </div>
             )}
           </div>
@@ -92,7 +116,7 @@ export function SegmentCard({ segment, index, total }: { segment: Segment, index
             </div>
             <Slider 
               value={[segment.duration]} 
-              min={1} max={15} step={0.5} 
+              min={1} max={30} step={0.5} 
               onValueChange={([v]) => updateSegment(segment.id, { duration: v })} 
               className="py-2"
             />
