@@ -1,0 +1,21 @@
+packages:
+  "framer-motion": "For smooth drag-and-drop segment reordering and page transitions"
+  "uuid": "For generating unique local IDs for segments before saving"
+  "@types/uuid": "Types for uuid"
+  "lucide-react": "For beautiful icons throughout the interface"
+  "react-hook-form": "For robust form handling in modals"
+  "@hookform/resolvers": "For Zod integration with react-hook-form"
+  "date-fns": "For formatting dates in project lists"
+
+images:
+  - path: "artifacts/meme-video-builder/public/images/default-avatar.png"
+    description: "A cool, stylized abstract geometric avatar in neon purple and cyan, dark background, suitable for a default user profile picture"
+    aspect_ratio: "1:1"
+  - path: "artifacts/meme-video-builder/public/images/placeholder-meme-1.png"
+    description: "A cinematic, slightly grainy aesthetic background image of an empty dimly lit room with neon pink lighting accents, perfect for a dark meme video background"
+    aspect_ratio: "9:16"
+
+notes:
+  - "Using browser native window.speechSynthesis for text-to-speech to avoid requiring API keys."
+  - "Video generation simulates stitching using Canvas API and MediaRecorder. Note that capturing window.speechSynthesis audio directly into a MediaRecorder stream is natively restricted by browsers, so the exported video might be visual-only in some environments, but playback in-app will include audio."
+  - "Local state is heavily utilized for the editor to ensure snappy performance, syncing to the API on explicit 'Save'."

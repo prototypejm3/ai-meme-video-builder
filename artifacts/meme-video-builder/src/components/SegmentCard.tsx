@@ -1,0 +1,174 @@
+import { useState, useRef } from "react";
+import { GripVertical, Trash2, Image as ImageIcon, Volume2, ArrowUp, ArrowDown } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { Slider } from "@/components/ui/slider";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import type { Segment, SegmentMediaType, SegmentVoiceChoice } from "@workspace/api-client-react";
+import { useEditorStore } from "@/lib/store";
+
+export function SegmentCard({ segment, index, total }: { segment: Segment, index: number, total: number }) {
+  const { updateSegment, removeSegment, moveSegment } = useEditorStore();
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const url = URL.createObjectURL(file);
+      const type = file.type.startsWith('video/') ? 'video' : 'image';
+      updateSegment(segment.id, { mediaUrl: url, mediaType: type as SegmentMediaType });
+    }
+  };
+
+  return (
+    <div className="group relative bg-card/80 backdrop-blur border border-white/5 rounded-2xl p-5 shadow-xl transition-all hover:border-white/10">
+      
+      {/* Top Bar: Reorder & Delete */}
+      <div className="flex items-center justify-between mb-4 pb-4 border-b border-white/5">
+        <div className="flex items-center gap-3">
+          <div className="flex flex-col bg-black/40 rounded-md overflow-hidden">
+            <button 
+              disabled={index === 0} 
+              onClick={() => moveSegment(segment.id, 'up')}
+              className="p-1 hover:bg-white/10 disabled:opacity-30 transition-colors"
+            >
+              <ArrowUp className="w-4 h-4" />
+            </button>
+            <button 
+              disabled={index === total - 1} 
+              onClick={() => moveSegment(segment.id, 'down')}
+              className="p-1 hover:bg-white/10 disabled:opacity-30 transition-colors border-t border-white/5"
+            >
+              <ArrowDown className="w-4 h-4" />
+            </button>
+          </div>
+          <span className="font-display font-bold text-lg text-primary/80">Segment {index + 1}</span>
+        </div>
+        
+        <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-destructive hover:bg-destructive/10" onClick={() => removeSegment(segment.id)}>
+          <Trash2 className="w-4 h-4" />
+        </Button>
+      </div>
+
+      <div className="grid grid-cols-12 gap-6">
+        {/* Left Col: Media */}
+        <div className="col-span-12 md:col-span-4 space-y-3">
+          <Label className="text-xs uppercase tracking-wider text-muted-foreground">Background Media</Label>
+          <div 
+            className="aspect-[9/16] rounded-xl border-2 border-dashed border-white/10 hover:border-primary/50 transition-colors flex flex-col items-center justify-center relative overflow-hidden bg-black/40 cursor-pointer"
+            onClick={() => fileInputRef.current?.click()}
+          >
+            {segment.mediaUrl ? (
+              segment.mediaType === 'video' ? (
+                <video src={segment.mediaUrl} className="w-full h-full object-cover" muted loop autoPlay playsInline />
+              ) : (
+                <img src={segment.mediaUrl} className="w-full h-full object-cover" alt="Segment background" />
+              )
+            ) : (
+              <div className="text-center p-4">
+                <ImageIcon className="w-8 h-8 mx-auto mb-2 text-white/20" />
+                <p className="text-xs text-muted-foreground">Click to upload<br/>Image or Video</p>
+              </div>
+            )}
+            <input type="file" ref={fileInputRef} className="hidden" accept="image/*,video/mp4,video/webm" onChange={handleFileChange} />
+            
+            {/* Overlay edit button */}
+            {segment.mediaUrl && (
+              <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+                <Button variant="secondary" size="sm" className="pointer-events-none">Change Media</Button>
+              </div>
+            )}
+          </div>
+          
+          <div className="pt-2">
+            <div className="flex justify-between mb-2">
+              <Label className="text-xs">Duration (s)</Label>
+              <span className="text-xs text-muted-foreground">{segment.duration}s</span>
+            </div>
+            <Slider 
+              value={[segment.duration]} 
+              min={1} max={15} step={0.5} 
+              onValueChange={([v]) => updateSegment(segment.id, { duration: v })} 
+              className="py-2"
+            />
+          </div>
+        </div>
+
+        {/* Right Col: Content */}
+        <div className="col-span-12 md:col-span-8 space-y-4">
+          <div className="grid grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <Label className="text-xs uppercase tracking-wider text-muted-foreground">Character Name</Label>
+              <Input 
+                value={segment.character} 
+                onChange={e => updateSegment(segment.id, { character: e.target.value })}
+                className="bg-black/20 border-white/10 focus-visible:ring-primary"
+                placeholder="e.g. Chad"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label className="text-xs uppercase tracking-wider text-muted-foreground">Model / Source</Label>
+              <Input 
+                value={segment.model} 
+                onChange={e => updateSegment(segment.id, { model: e.target.value })}
+                className="bg-black/20 border-white/10 focus-visible:ring-primary"
+                placeholder="e.g. Base"
+              />
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <Label className="text-xs uppercase tracking-wider text-muted-foreground flex items-center gap-2">
+              <Volume2 className="w-3 h-3"/> Voiceover Text
+            </Label>
+            <Textarea 
+              value={segment.voiceoverText} 
+              onChange={e => updateSegment(segment.id, { voiceoverText: e.target.value })}
+              className="h-24 resize-none bg-black/20 border-white/10 focus-visible:ring-primary font-medium"
+              placeholder="What should the voice say?"
+            />
+            <div className="flex justify-end mt-1">
+              <Select 
+                value={segment.voiceChoice} 
+                onValueChange={(v: SegmentVoiceChoice) => updateSegment(segment.id, { voiceChoice: v })}
+              >
+                <SelectTrigger className="w-[180px] h-8 text-xs bg-black/20 border-white/10">
+                  <SelectValue placeholder="Select Voice" />
+                </SelectTrigger>
+                <SelectContent className="bg-card border-white/10">
+                  <SelectItem value="defaultAI">Default AI Voice</SelectItem>
+                  <SelectItem value="myVoice">My Voice Profile</SelectItem>
+                  <SelectItem value="none">No Voice</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+
+          <div className="space-y-4 pt-2 border-t border-white/5">
+            <div className="space-y-2">
+              <Label className="text-xs uppercase tracking-wider text-muted-foreground">On-Screen Caption</Label>
+              <Input 
+                value={segment.caption} 
+                onChange={e => updateSegment(segment.id, { caption: e.target.value })}
+                className="bg-black/40 border-white/20 font-bold text-lg font-display focus-visible:ring-primary h-12"
+                placeholder="BOLD TEXT ON SCREEN"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label className="text-xs uppercase tracking-wider text-muted-foreground">Innie Line (Optional top text)</Label>
+              <Input 
+                value={segment.innieLine || ''} 
+                onChange={e => updateSegment(segment.id, { innieLine: e.target.value })}
+                className="bg-black/20 border-white/10 focus-visible:ring-primary"
+                placeholder="e.g. *record scratch*"
+              />
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  );
+}
