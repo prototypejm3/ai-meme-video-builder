@@ -244,9 +244,9 @@ export function VideoPreview() {
           size="sm" 
           onClick={generateVideo} 
           disabled={isGenerating || segments.length === 0}
-          className="bg-primary hover:bg-primary/90 shadow-lg shadow-primary/20 transition-all font-bold tracking-wide text-xs"
+          className="bg-gradient-to-r from-primary to-blue-600 hover:from-primary/90 hover:to-blue-600/90 shadow-[0_0_20px_hsl(var(--primary)/0.4)] transition-all font-black tracking-wide text-sm h-12 px-6 rounded-xl text-white"
         >
-          {isGenerating ? <><Loader2 className="w-4 h-4 mr-2 animate-spin"/> Generating...</> : "Generate MP4"}
+          {isGenerating ? <><Loader2 className="w-5 h-5 mr-2 animate-spin"/> Generating...</> : "Generate MP4"}
         </Button>
       </div>
 
@@ -254,7 +254,7 @@ export function VideoPreview() {
         <div className="absolute inset-0 bg-black/80 backdrop-blur-sm z-0" />
         
         {/* The 9:16 Canvas Container */}
-        <div className="relative w-full max-w-[320px] aspect-[9/16] rounded-2xl overflow-hidden shadow-2xl border-4 border-black ring-1 ring-white/20 z-10 bg-black group">
+        <div className="relative w-full max-w-[320px] aspect-[9/16] rounded-[3rem] overflow-hidden shadow-[0_0_50px_rgba(0,0,0,0.5)] border-[12px] border-black ring-1 ring-white/10 z-10 bg-black group">
           <canvas 
             ref={canvasRef} 
             width={720} 
@@ -265,7 +265,7 @@ export function VideoPreview() {
           {/* Internal Play Overlay */}
           {!isPlaying && !isGenerating && (
             <div className="absolute inset-0 bg-black/40 flex items-center justify-center group-hover:bg-black/50 transition-colors">
-              <Button size="icon" className="w-16 h-16 rounded-full bg-primary/90 text-white shadow-xl hover:scale-105 transition-transform" onClick={togglePlay}>
+              <Button size="icon" className="w-16 h-16 rounded-full bg-primary/90 text-white shadow-[0_0_30px_hsl(var(--primary)/0.5)] hover:scale-105 transition-transform" onClick={togglePlay}>
                 <Play className="w-8 h-8 ml-1" />
               </Button>
             </div>
@@ -273,17 +273,22 @@ export function VideoPreview() {
         </div>
 
         {/* Timeline dots */}
-        <div className="w-full max-w-[320px] mt-6 flex gap-1 z-10">
+        <div className="w-full max-w-[320px] mt-6 z-10 flex flex-col items-center">
+          <div className="text-xs font-bold text-white/80 mb-3 uppercase tracking-widest bg-black/60 px-4 py-1.5 rounded-full border border-white/10 backdrop-blur-md">
+            {segments[currentSegmentIdx] ? `Segment ${currentSegmentIdx + 1}` : "No Segment"}
+          </div>
+          <div className="w-full flex gap-1">
           {segments.map((seg, i) => (
             <div 
               key={seg.id} 
               className={`h-2 rounded-full transition-all duration-300 ${
-                i === currentSegmentIdx ? 'bg-primary flex-[2]' : 
+                i === currentSegmentIdx ? 'bg-primary flex-[2] shadow-[0_0_10px_hsl(var(--primary)/0.8)]' : 
                 i < currentSegmentIdx ? 'bg-primary/50 flex-1' : 'bg-white/20 flex-1'
               }`} 
               style={{ flexGrow: seg.duration }}
             />
           ))}
+          </div>
         </div>
 
         {/* Controls */}

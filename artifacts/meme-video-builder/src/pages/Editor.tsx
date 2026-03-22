@@ -33,8 +33,8 @@ export default function EditorPage() {
           <div className="max-w-4xl mx-auto space-y-8">
             
             {/* Intro Block */}
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="space-y-2">
-               <div className="flex items-center gap-2 text-muted-foreground ml-2">
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="space-y-2 bg-black/40 p-6 rounded-2xl border-l-4 border-l-amber-500 border-t border-r border-b border-white/5 shadow-lg">
+               <div className="flex items-center gap-2 text-amber-500 ml-2">
                  <FileText className="w-4 h-4" />
                  <span className="text-sm font-bold uppercase tracking-widest">Intro</span>
                </div>
@@ -42,7 +42,7 @@ export default function EditorPage() {
                  placeholder="Optional intro voiceover text (black screen before segments)"
                  value={introText}
                  onChange={(e) => setProjectState({ introText: e.target.value })}
-                 className="bg-black/20 border-white/5 focus-visible:ring-primary h-20 resize-none rounded-xl"
+                 className="bg-black/20 border-white/10 focus-visible:ring-amber-500/50 h-20 resize-none rounded-xl mt-2"
                />
             </motion.div>
 
@@ -77,8 +77,8 @@ export default function EditorPage() {
             </motion.button>
 
             {/* Outro Block */}
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="space-y-2 pt-8">
-               <div className="flex items-center gap-2 text-muted-foreground ml-2">
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="space-y-2 pt-2 bg-black/40 p-6 rounded-2xl border-l-4 border-l-blue-500 border-t border-r border-b border-white/5 shadow-lg mt-8">
+               <div className="flex items-center gap-2 text-blue-500 ml-2">
                  <FileText className="w-4 h-4" />
                  <span className="text-sm font-bold uppercase tracking-widest">Outro</span>
                </div>
@@ -86,7 +86,7 @@ export default function EditorPage() {
                  placeholder="Optional outro voiceover text (black screen after segments)"
                  value={outroText}
                  onChange={(e) => setProjectState({ outroText: e.target.value })}
-                 className="bg-black/20 border-white/5 focus-visible:ring-primary h-20 resize-none rounded-xl"
+                 className="bg-black/20 border-white/10 focus-visible:ring-blue-500/50 h-20 resize-none rounded-xl mt-2"
                />
             </motion.div>
 

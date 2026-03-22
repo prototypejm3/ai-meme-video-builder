@@ -117,24 +117,26 @@ export function Sidebar() {
   return (
     <div className="w-64 h-screen border-r border-white/10 bg-black/40 backdrop-blur-md flex flex-col shrink-0 relative z-20">
       <div className="p-6">
-        <h1 className="text-2xl font-display font-black text-transparent bg-clip-text bg-gradient-to-br from-primary to-blue-500 mb-6">
-          MEME.AI
+        <h1 className="text-2xl font-display font-black text-transparent bg-clip-text bg-gradient-to-br from-primary to-blue-500 mb-6 leading-tight">
+          AI Meme<br/>Video Builder
         </h1>
         
-        <div className="space-y-3">
+        <div className="space-y-1">
           <Button 
             onClick={handleSaveProject} 
             disabled={createProject.isPending || updateProject.isPending}
-            className="w-full justify-start gap-2 bg-white/5 hover:bg-white/10 border border-white/10" variant="ghost"
+            className="w-full justify-start gap-4 h-12 bg-transparent hover:bg-white/5 border-transparent hover:border-l-primary border-l-4 border-y-0 border-r-0 rounded-none transition-all text-foreground/80 hover:text-foreground" variant="ghost"
           >
-            {(createProject.isPending || updateProject.isPending) ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
-            Quick Save
+            {(createProject.isPending || updateProject.isPending) ? <Loader2 className="w-5 h-5 animate-spin" /> : <Save className="w-5 h-5" />}
+            <span className="font-semibold text-sm">Quick Save</span>
           </Button>
+
+          <div className="h-px w-full bg-white/5 my-2"></div>
 
           <Dialog open={isProjectsOpen} onOpenChange={setIsProjectsOpen}>
             <DialogTrigger asChild>
-              <Button className="w-full justify-start gap-2 bg-white/5 hover:bg-white/10 border border-white/10" variant="ghost">
-                <FolderOpen className="w-4 h-4" /> My Projects
+              <Button className="w-full justify-start gap-4 h-12 bg-transparent hover:bg-white/5 border-transparent hover:border-l-primary border-l-4 border-y-0 border-r-0 rounded-none transition-all text-foreground/80 hover:text-foreground" variant="ghost">
+                <FolderOpen className="w-5 h-5" /> <span className="font-semibold text-sm">My Projects</span>
               </Button>
             </DialogTrigger>
             <DialogContent className="bg-card border-white/10 text-foreground max-w-2xl">
@@ -175,8 +177,8 @@ export function Sidebar() {
 
           <Dialog open={isTemplatesOpen} onOpenChange={setIsTemplatesOpen}>
             <DialogTrigger asChild>
-              <Button className="w-full justify-start gap-2 bg-white/5 hover:bg-white/10 border border-white/10" variant="ghost">
-                <LayoutTemplate className="w-4 h-4" /> Templates
+              <Button className="w-full justify-start gap-4 h-12 bg-transparent hover:bg-white/5 border-transparent hover:border-l-primary border-l-4 border-y-0 border-r-0 rounded-none transition-all text-foreground/80 hover:text-foreground" variant="ghost">
+                <LayoutTemplate className="w-5 h-5" /> <span className="font-semibold text-sm">Templates</span>
               </Button>
             </DialogTrigger>
             <DialogContent className="bg-card border-white/10 text-foreground max-w-2xl">
@@ -217,10 +219,12 @@ export function Sidebar() {
             </DialogContent>
           </Dialog>
 
+          <div className="h-px w-full bg-white/5 my-2"></div>
+
           <Dialog open={isVoiceOpen} onOpenChange={setIsVoiceOpen}>
             <DialogTrigger asChild>
-              <Button className="w-full justify-start gap-2 bg-white/5 hover:bg-white/10 border border-white/10" variant="ghost">
-                <Mic className="w-4 h-4" /> Voice Profiles
+              <Button className="w-full justify-start gap-4 h-12 bg-transparent hover:bg-white/5 border-transparent hover:border-l-primary border-l-4 border-y-0 border-r-0 rounded-none transition-all text-foreground/80 hover:text-foreground" variant="ghost">
+                <Mic className="w-5 h-5" /> <span className="font-semibold text-sm">Voice Profiles</span>
               </Button>
             </DialogTrigger>
             <DialogContent className="bg-card border-white/10 text-foreground max-w-2xl">

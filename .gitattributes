@@ -1,0 +1,2 @@
+artifacts/meme-video-builder/public/reference.mp4 filter=lfs diff=lfs merge=lfs -text
+attached_assets/373E8937-EB9A-45D1-A248-572FE6ADB254_(1)_1774204875914.mp4 filter=lfs diff=lfs merge=lfs -text

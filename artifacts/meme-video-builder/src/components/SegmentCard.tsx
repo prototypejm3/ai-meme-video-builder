@@ -23,12 +23,15 @@ export function SegmentCard({ segment, index, total }: { segment: Segment, index
   };
 
   return (
-    <div className="group relative bg-card/80 backdrop-blur border border-white/5 rounded-2xl p-5 shadow-xl transition-all hover:border-white/10">
+    <div className="group relative bg-card/80 backdrop-blur border border-white/5 border-l-4 border-l-primary hover:shadow-[0_0_30px_-5px_hsl(var(--primary)/0.2)] rounded-2xl p-5 shadow-xl transition-all hover:border-white/10">
       
       {/* Top Bar: Reorder & Delete */}
       <div className="flex items-center justify-between mb-4 pb-4 border-b border-white/5">
-        <div className="flex items-center gap-3">
-          <div className="flex flex-col bg-black/40 rounded-md overflow-hidden">
+        <div className="flex items-center gap-4">
+          <div className="flex items-center justify-center bg-primary text-primary-foreground font-display font-black text-xl w-12 h-12 rounded-xl shadow-[0_0_15px_hsl(var(--primary)/0.4)]">
+            {(index + 1).toString().padStart(2, '0')}
+          </div>
+          <div className="flex flex-col bg-black/40 rounded-md overflow-hidden ml-2">
             <button 
               disabled={index === 0} 
               onClick={() => moveSegment(segment.id, 'up')}
@@ -54,7 +57,7 @@ export function SegmentCard({ segment, index, total }: { segment: Segment, index
 
       <div className="grid grid-cols-12 gap-6">
         {/* Left Col: Media */}
-        <div className="col-span-12 md:col-span-4 space-y-3">
+        <div className="col-span-12 md:col-span-4 space-y-3 pr-6 border-r border-white/5">
           <Label className="text-xs uppercase tracking-wider text-muted-foreground">Background Media</Label>
           <div 
             className="aspect-[9/16] rounded-xl border-2 border-dashed border-white/10 hover:border-primary/50 transition-colors flex flex-col items-center justify-center relative overflow-hidden bg-black/40 cursor-pointer"
@@ -104,7 +107,7 @@ export function SegmentCard({ segment, index, total }: { segment: Segment, index
               <Input 
                 value={segment.character} 
                 onChange={e => updateSegment(segment.id, { character: e.target.value })}
-                className="bg-black/20 border-white/10 focus-visible:ring-primary"
+                className="bg-black/20 border-white/10 focus-visible:ring-primary font-bold text-lg h-10"
                 placeholder="e.g. Chad"
               />
             </div>
@@ -113,7 +116,7 @@ export function SegmentCard({ segment, index, total }: { segment: Segment, index
               <Input 
                 value={segment.model} 
                 onChange={e => updateSegment(segment.id, { model: e.target.value })}
-                className="bg-black/20 border-white/10 focus-visible:ring-primary"
+                className="bg-black/20 border-white/10 focus-visible:ring-primary text-xs text-muted-foreground h-10"
                 placeholder="e.g. Base"
               />
             </div>
@@ -155,6 +158,9 @@ export function SegmentCard({ segment, index, total }: { segment: Segment, index
                 className="bg-black/40 border-white/20 font-bold text-lg font-display focus-visible:ring-primary h-12"
                 placeholder="BOLD TEXT ON SCREEN"
               />
+              <div style={{fontFamily:'Impact,Arial Black,sans-serif', textTransform:'uppercase', color:'white', textShadow:'2px 2px 0 #000,-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000', fontSize:'1.5rem', textAlign:'center', background:'#111', borderRadius:'8px', padding:'12px', marginTop:'8px', letterSpacing:'1px', minHeight:'48px'}}>
+                {segment.caption || 'CAPTION PREVIEW'}
+              </div>
             </div>
             <div className="space-y-2">
               <Label className="text-xs uppercase tracking-wider text-muted-foreground">Innie Line (Optional top text)</Label>
