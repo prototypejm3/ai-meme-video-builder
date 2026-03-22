@@ -95,45 +95,46 @@ export function VideoPreview() {
          ctx.fillText('NO MEDIA', canvas.width/2, canvas.height/2);
       }
 
-      // Draw Top Overlay (Character / Model)
-      ctx.fillStyle = 'rgba(0,0,0,0.6)';
-      ctx.fillRect(0, 0, canvas.width, 80);
-      
-      ctx.fillStyle = '#fff';
-      ctx.font = 'bold 28px Outfit';
-      ctx.textAlign = 'left';
-      ctx.fillText(seg.character, 30, 50);
-      
-      ctx.fillStyle = '#a1a1aa';
-      ctx.font = '20px DM Sans';
-      ctx.textAlign = 'right';
-      ctx.fillText(seg.model, canvas.width - 30, 50);
-
-      // Draw Bottom Overlay (Caption)
-      // Innie line
-      if (seg.innieLine) {
-        ctx.fillStyle = '#f4f4f5';
-        ctx.font = 'italic 28px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(seg.innieLine, canvas.width/2, canvas.height * 0.75 - 40);
-      }
-
-      // Main TikTok style caption
-      if (seg.caption) {
-        ctx.font = 'bold 54px Impact, sans-serif';
+      // === MEME TEXT RENDERING ===
+      const drawMemeText = (text: string, x: number, y: number, fontSize: number) => {
+        ctx.font = `bold ${fontSize}px Impact, Arial Black, sans-serif`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        
-        const x = canvas.width / 2;
-        const y = canvas.height * 0.8;
-        
         ctx.strokeStyle = '#000';
-        ctx.lineWidth = 10;
+        ctx.lineWidth = Math.max(8, fontSize * 0.18);
         ctx.lineJoin = 'round';
-        ctx.strokeText(seg.caption.toUpperCase(), x, y);
-        
+        ctx.strokeText(text.toUpperCase(), x, y);
         ctx.fillStyle = '#fff';
-        ctx.fillText(seg.caption.toUpperCase(), x, y);
+        ctx.fillText(text.toUpperCase(), x, y);
+      };
+
+      const cx = canvas.width / 2;
+      const fontSize = 64;
+
+      // Top text (innieLine) - top of frame
+      if (seg.innieLine) {
+        drawMemeText(seg.innieLine, cx, fontSize, fontSize);
+      }
+
+      // Bottom text (caption) - bottom of frame
+      if (seg.caption) {
+        drawMemeText(seg.caption, cx, canvas.height - fontSize, fontSize);
+      }
+
+      // Character label (small, bottom-left corner, subtle)
+      if (seg.character) {
+        ctx.fillStyle = 'rgba(0,0,0,0.55)';
+        ctx.fillRect(0, canvas.height - 36, canvas.width, 36);
+        ctx.font = 'bold 20px DM Sans, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = 'rgba(255,255,255,0.7)';
+        ctx.fillText(seg.character, 16, canvas.height - 18);
+        if (seg.model) {
+          ctx.textAlign = 'right';
+          ctx.fillStyle = 'rgba(255,255,255,0.45)';
+          ctx.fillText(seg.model, canvas.width - 16, canvas.height - 18);
+        }
       }
 
       animationFrameId = requestAnimationFrame(render);
@@ -275,7 +276,7 @@ export function VideoPreview() {
         {/* Timeline dots */}
         <div className="w-full max-w-[320px] mt-6 z-10 flex flex-col items-center">
           <div className="text-xs font-bold text-white/80 mb-3 uppercase tracking-widest bg-black/60 px-4 py-1.5 rounded-full border border-white/10 backdrop-blur-md">
-            {segments[currentSegmentIdx] ? `Segment ${currentSegmentIdx + 1}` : "No Segment"}
+            {segments[currentSegmentIdx] ? `Meme ${currentSegmentIdx + 1} of ${segments.length}` : "No Memes Yet"}
           </div>
           <div className="w-full flex gap-1">
           {segments.map((seg, i) => (

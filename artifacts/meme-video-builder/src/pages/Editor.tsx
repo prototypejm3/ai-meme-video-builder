@@ -22,7 +22,7 @@ export default function EditorPage() {
               value={name} 
               onChange={(e) => setProjectState({ name: e.target.value })}
               className="text-2xl font-display font-bold bg-transparent border-none shadow-none focus-visible:ring-0 px-0 h-auto text-foreground/90 placeholder:text-foreground/30"
-              placeholder="Project Name..."
+              placeholder="My Meme Compilation..."
             />
           </div>
         </header>
@@ -39,7 +39,7 @@ export default function EditorPage() {
                  <span className="text-sm font-bold uppercase tracking-widest">Intro</span>
                </div>
                <Textarea 
-                 placeholder="Optional intro voiceover text (black screen before segments)"
+                 placeholder="Optional intro narration (e.g. 'Meanwhile, at the office...')"
                  value={introText}
                  onChange={(e) => setProjectState({ introText: e.target.value })}
                  className="bg-black/20 border-white/10 focus-visible:ring-amber-500/50 h-20 resize-none rounded-xl mt-2"
@@ -73,7 +73,7 @@ export default function EditorPage() {
               <div className="w-10 h-10 rounded-full bg-white/5 group-hover:bg-primary/20 flex items-center justify-center transition-colors">
                 <Plus className="w-6 h-6" />
               </div>
-              <span className="font-bold tracking-wide">Add Segment</span>
+              <span className="font-bold tracking-wide">Add Meme Clip</span>
             </motion.button>
 
             {/* Outro Block */}
@@ -83,7 +83,7 @@ export default function EditorPage() {
                  <span className="text-sm font-bold uppercase tracking-widest">Outro</span>
                </div>
                <Textarea 
-                 placeholder="Optional outro voiceover text (black screen after segments)"
+                 placeholder="Optional outro narration (e.g. 'Like and subscribe for more memes!')"
                  value={outroText}
                  onChange={(e) => setProjectState({ outroText: e.target.value })}
                  className="bg-black/20 border-white/10 focus-visible:ring-blue-500/50 h-20 resize-none rounded-xl mt-2"

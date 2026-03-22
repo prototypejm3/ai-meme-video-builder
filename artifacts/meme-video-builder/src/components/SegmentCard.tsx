@@ -47,7 +47,7 @@ export function SegmentCard({ segment, index, total }: { segment: Segment, index
               <ArrowDown className="w-4 h-4" />
             </button>
           </div>
-          <span className="font-display font-bold text-lg text-primary/80">Segment {index + 1}</span>
+          <span className="font-display font-bold text-lg text-primary/80">Meme {index + 1}</span>
         </div>
         
         <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-destructive hover:bg-destructive/10" onClick={() => removeSegment(segment.id)}>
@@ -58,7 +58,7 @@ export function SegmentCard({ segment, index, total }: { segment: Segment, index
       <div className="grid grid-cols-12 gap-6">
         {/* Left Col: Media */}
         <div className="col-span-12 md:col-span-4 space-y-3 pr-6 border-r border-white/5">
-          <Label className="text-xs uppercase tracking-wider text-muted-foreground">Background Media</Label>
+          <Label className="text-xs uppercase tracking-wider text-muted-foreground">Meme Background</Label>
           <div 
             className="aspect-[9/16] rounded-xl border-2 border-dashed border-white/10 hover:border-primary/50 transition-colors flex flex-col items-center justify-center relative overflow-hidden bg-black/40 cursor-pointer"
             onClick={() => fileInputRef.current?.click()}
@@ -103,21 +103,21 @@ export function SegmentCard({ segment, index, total }: { segment: Segment, index
         <div className="col-span-12 md:col-span-8 space-y-4">
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label className="text-xs uppercase tracking-wider text-muted-foreground">Character Name</Label>
+              <Label className="text-xs uppercase tracking-wider text-muted-foreground">Character / Person</Label>
               <Input 
                 value={segment.character} 
                 onChange={e => updateSegment(segment.id, { character: e.target.value })}
                 className="bg-black/20 border-white/10 focus-visible:ring-primary font-bold text-lg h-10"
-                placeholder="e.g. Chad"
+                placeholder="e.g. Chad, Karen, Boss..."
               />
             </div>
             <div className="space-y-2">
-              <Label className="text-xs uppercase tracking-wider text-muted-foreground">Model / Source</Label>
+              <Label className="text-xs uppercase tracking-wider text-muted-foreground">Meme / Source</Label>
               <Input 
                 value={segment.model} 
                 onChange={e => updateSegment(segment.id, { model: e.target.value })}
                 className="bg-black/20 border-white/10 focus-visible:ring-primary text-xs text-muted-foreground h-10"
-                placeholder="e.g. Base"
+                placeholder="e.g. Drake, Distracted BF..."
               />
             </div>
           </div>
@@ -151,25 +151,31 @@ export function SegmentCard({ segment, index, total }: { segment: Segment, index
 
           <div className="space-y-4 pt-2 border-t border-white/5">
             <div className="space-y-2">
-              <Label className="text-xs uppercase tracking-wider text-muted-foreground">On-Screen Caption</Label>
-              <Input 
-                value={segment.caption} 
-                onChange={e => updateSegment(segment.id, { caption: e.target.value })}
-                className="bg-black/40 border-white/20 font-bold text-lg font-display focus-visible:ring-primary h-12"
-                placeholder="BOLD TEXT ON SCREEN"
-              />
-              <div style={{fontFamily:'Impact,Arial Black,sans-serif', textTransform:'uppercase', color:'white', textShadow:'2px 2px 0 #000,-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000', fontSize:'1.5rem', textAlign:'center', background:'#111', borderRadius:'8px', padding:'12px', marginTop:'8px', letterSpacing:'1px', minHeight:'48px'}}>
-                {segment.caption || 'CAPTION PREVIEW'}
-              </div>
-            </div>
-            <div className="space-y-2">
-              <Label className="text-xs uppercase tracking-wider text-muted-foreground">Innie Line (Optional top text)</Label>
+              <Label className="text-xs uppercase tracking-wider text-muted-foreground">Top Text</Label>
               <Input 
                 value={segment.innieLine || ''} 
                 onChange={e => updateSegment(segment.id, { innieLine: e.target.value })}
                 className="bg-black/20 border-white/10 focus-visible:ring-primary"
-                placeholder="e.g. *record scratch*"
+                placeholder="TOP TEXT (optional)"
               />
+            </div>
+            <div className="space-y-2">
+              <Label className="text-xs uppercase tracking-wider text-muted-foreground">Bottom Text</Label>
+              <Input 
+                value={segment.caption} 
+                onChange={e => updateSegment(segment.id, { caption: e.target.value })}
+                className="bg-black/40 border-white/20 font-bold text-lg font-display focus-visible:ring-primary h-12"
+                placeholder="BOTTOM TEXT"
+              />
+            </div>
+            {/* Meme live preview */}
+            <div style={{position:'relative', background:'#111', borderRadius:'8px', overflow:'hidden', minHeight:'72px', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'space-between', padding:'10px 12px', border:'1px solid rgba(255,255,255,0.08)'}}>
+              <span style={{fontFamily:'Impact,Arial Black,sans-serif', textTransform:'uppercase', color:'white', textShadow:'2px 2px 0 #000,-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000', fontSize:'1.1rem', textAlign:'center', letterSpacing:'1px', alignSelf:'flex-start', opacity: segment.innieLine ? 1 : 0.25}}>
+                {segment.innieLine || 'TOP TEXT'}
+              </span>
+              <span style={{fontFamily:'Impact,Arial Black,sans-serif', textTransform:'uppercase', color:'white', textShadow:'2px 2px 0 #000,-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000', fontSize:'1.1rem', textAlign:'center', letterSpacing:'1px', alignSelf:'flex-end', opacity: segment.caption ? 1 : 0.25}}>
+                {segment.caption || 'BOTTOM TEXT'}
+              </span>
             </div>
           </div>
 
