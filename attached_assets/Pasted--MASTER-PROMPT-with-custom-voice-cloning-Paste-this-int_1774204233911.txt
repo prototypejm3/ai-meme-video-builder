@@ -1,0 +1,195 @@
+✅ MASTER PROMPT (with custom voice cloning)
+
+Paste this into Lovable / Replit / Emergent / Base44.
+
+PROMPT
+
+Build a web app called:
+
+AI Meme Video Builder
+
+This app generates short meme-style videos from segments.
+
+Each segment has:
+
+character
+model
+voiceover text
+caption
+optional innie line
+image or video
+duration
+
+The app stitches all segments into one video.
+
+The app must support CUSTOM VOICE so the user can record their voice once and reuse it for all videos.
+
+Dark mode UI
+Modern clean design
+Mobile + desktop responsive
+Export MP4
+
+✅ VOICE CLONE SYSTEM (IMPORTANT)
+
+Add a Voice Profile section.
+
+User can:
+
+Record voice sample
+Upload voice sample
+Save as "My Voice"
+
+Store voice profile.
+
+When generating video:
+
+Use the saved voice to speak the voiceover text.
+
+Voice should sound natural and consistent.
+
+Voice profile UI
+
+Voice Settings
+
+Record voice
+Upload audio
+Save voice profile
+Preview voice
+Delete voice
+
+Voice name field:
+
+My Voice
+Narration Voice
+Deadpan Voice
+
+Default = My Voice
+
+Voice engine behavior
+
+For each segment:
+
+Take voiceover text
+Convert to speech
+Use saved voice profile
+Attach audio to segment
+
+Play audio during video.
+
+✅ SEGMENT EDITOR
+
+Each segment card has:
+
+Character name
+Model name
+Voiceover text
+Caption text
+Innie line
+Upload media
+Duration slider
+Voice dropdown
+
+Voice dropdown options:
+
+My Voice
+Default AI voice
+No voice
+
+✅ VIDEO GENERATION
+
+When user clicks Generate Video:
+
+For each segment:
+
+Show media
+Overlay caption
+Overlay model text
+Play generated voice
+Show innie line smaller text
+
+Combine all segments into one MP4.
+
+✅ INTRO / OUTRO
+
+Add fields:
+
+Intro text
+Outro text
+
+Intro also uses voice.
+
+Outro also uses voice.
+
+✅ TEMPLATE SYSTEM
+
+User can save template.
+
+Template saves:
+
+segments
+voice choice
+intro
+outro
+
+User can reload and swap characters later.
+
+✅ MEDIA SUPPORT
+
+Upload image
+Upload video
+Paste URL
+Paste YouTube link
+
+Auto crop to vertical.
+
+Default 9:16.
+
+✅ STYLE
+
+TikTok style
+
+Bold captions
+White text
+Black shadow
+Centered
+Clean font
+
+Look like meme documentary.
+
+✅ EXPORT
+
+Preview video
+Download MP4
+Save project
+
+✅ IMPORTANT
+
+This must work for ANY theme.
+
+Not only Severance.
+
+User should be able to change:
+
+characters
+models
+voice lines
+captions
+media
+
+without changing code.
+
+⚠️ Important note about voice cloning
+
+Some builders support this easily:
+
+Good:
+
+ElevenLabs API
+PlayHT
+OpenAI voice
+RVC voice clone
+
+Hard:
+
+pure Lovable only
+pure Base44 only
